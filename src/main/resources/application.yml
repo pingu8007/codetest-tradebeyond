@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: TradeBeyond Coding Test
+  datasource:
+    url: jdbc:postgresql://postgres:5432/postgres
+    username: postgres
+    password: example
+    # driver-class-name: org.postgresql.Driver
+  jpa:
+    # database: postgresql
+    # generate-ddl: true
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategySnakeCaseImpl
+        implicit-strategy: org.springframework.boot.hibernate.SpringImplicitNamingStrategy
