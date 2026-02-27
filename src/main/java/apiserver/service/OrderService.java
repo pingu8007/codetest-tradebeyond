@@ -75,6 +75,34 @@ public class OrderService {
         .collect(Collectors.toList());
   }
 
+  public List<OrderDTO> getAllOrders() {
+    return orderRepository.findAll().stream()
+        .map(this::mapToOrderDTO)
+        .collect(Collectors.toList());
+  }
+
+  public OrderDTO getOrderById(Long orderId) {
+    Order order = orderRepository.findById(orderId)
+        .orElseThrow(() -> new ResourceNotFoundException("Order", orderId));
+    return mapToOrderDTO(order);
+  }
+
+  public OrderDTO updateOrder(Long orderId, OrderCreateDTO dto) {
+    Order order = orderRepository.findById(orderId)
+        .orElseThrow(() -> new ResourceNotFoundException("Order", orderId));
+    User user = userRepository.findById(dto.getUserId())
+        .orElseThrow(() -> new ResourceNotFoundException("User", dto.getUserId()));
+    Product product = productRepository.findById(dto.getProductId())
+        .orElseThrow(() -> new ResourceNotFoundException("Product", dto.getProductId()));
+
+    order.setUser(user);
+    order.setProduct(product);
+    order.setOrderAmount(new BigDecimal(dto.getOrderAmount()));
+
+    Order saved = orderRepository.save(order);
+    return mapToOrderDTO(saved);
+  }
+
   private OrderDTO mapToOrderDTO(Order order) {
     OrderDTO dto = new OrderDTO();
     dto.setOrderId(order.getOrderId());
