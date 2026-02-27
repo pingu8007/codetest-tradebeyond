@@ -8,7 +8,7 @@ services:
     volumes:
       - ~/repositories:/workspaces
       - /var/run/docker.sock:/var/run/docker.sock
-      - homedir:/home/vscode
+      - ~/.asdf:/home/vscode/.asdf
 
   postgres:
     image: postgres:18-alpine
@@ -26,5 +26,4 @@ services:
       - 8880:8080
 
 volumes:
-  homedir:
   pgdata:
