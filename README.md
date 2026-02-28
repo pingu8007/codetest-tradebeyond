@@ -50,16 +50,16 @@ PRODUCT_OF_CATEGORY -N- Product
 - The `UserID` field is renamed to `user_id` to match with naming convenson.
 - The `ProductCategory` was on the N-side, it's swapped to match the `product_category_id` field.
 
-## API design
+## Base API design
 
-- `GET /api/product/{product_id}` Get Product by Id
-- `POST /api/order` Create Order
-- `PATCH /api/order/{order_id}` Patch Order by order_id
-- `DELETE /api/order/{order_id}` Delete Order by order_id
-- `DELETE /api/user/{userId}` Delete Users (Cascade delete Orders)
-- `GET /api/order/{userId}` Get Order by User
+1. `GET /api/product/{product_id}` Get Product by Id
+2. `POST /api/order` Create Order
+3. `PATCH /api/order/{order_id}` Patch Order by order_id
+4. `DELETE /api/order/{order_id}` Delete Order by order_id
+5. `DELETE /api/user/{userId}` Delete Users (Cascade delete Orders)
+6. `GET /api/order/{userId}` Get Order by User
 
-**Remarks:** Need to calculate totalCost for each Order’s by following: `order_amount * unit_price * (1+tax_rate)`
+**Remarks:** Need to calculate totalCost for each Order's by following: `order_amount * unit_price * (1+tax_rate)`
 
 ```json
 // UserDTO

@@ -11,7 +11,7 @@ spring:
     # generate-ddl: true
     show-sql: true
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
       naming:
         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategySnakeCaseImpl
         implicit-strategy: org.springframework.boot.hibernate.SpringImplicitNamingStrategy

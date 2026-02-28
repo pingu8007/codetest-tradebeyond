@@ -10,6 +10,7 @@ import apiserver.dto.UserCreateDTO;
 import apiserver.dto.UserDTO;
 import apiserver.entity.User;
 import apiserver.exception.ResourceNotFoundException;
+import apiserver.repo.OrderRepository;
 import apiserver.repo.UserRepository;
 
 @Service
@@ -17,14 +18,17 @@ import apiserver.repo.UserRepository;
 public class UserService {
 
   private final UserRepository userRepository;
+  private final OrderRepository orderRepository;
 
-  public UserService(UserRepository userRepository) {
+  public UserService(UserRepository userRepository, OrderRepository orderRepository) {
     this.userRepository = userRepository;
+    this.orderRepository = orderRepository;
   }
 
   public void deleteUser(Long userId) {
     userRepository.findById(userId)
         .orElseThrow(() -> new ResourceNotFoundException("User", userId));
+    orderRepository.deleteByUser_UserId(userId);
     userRepository.deleteById(userId);
   }
 

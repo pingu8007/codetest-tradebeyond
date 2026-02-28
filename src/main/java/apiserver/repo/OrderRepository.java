@@ -10,4 +10,5 @@ import apiserver.entity.Order;
 @Repository
 public interface OrderRepository extends JpaRepository<Order, Long> {
   List<Order> findByUser_UserId(Long userId);
+  void deleteByUser_UserId(Long userId);
 }
